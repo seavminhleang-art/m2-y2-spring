@@ -2,7 +2,7 @@ package kh.edu.istad.api_mvc.mvc.web.controller;
 
 
 import kh.edu.istad.api_mvc.mvc.domain.User;
-import kh.edu.istad.api_mvc.mvc.dto.UserRequest;
+import kh.edu.istad.api_mvc.mvc.dto.UserResponse;
 import kh.edu.istad.api_mvc.mvc.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
@@ -32,8 +32,8 @@ public class UserController {
     }
 
     @PostMapping
-    public User insert ( @RequestBody  UserRequest userRequest  ) {
-        return userService.createdUser(userRequest) ;
+    public User insert ( @RequestBody UserResponse userResponse) {
+        return userService.createdUser(userResponse) ;
     }
 
 }

@@ -1,7 +1,7 @@
 package kh.edu.istad.api_mvc.mvc.repository;
 
 import kh.edu.istad.api_mvc.mvc.domain.User;
-import kh.edu.istad.api_mvc.mvc.dto.UserRequest;
+import kh.edu.istad.api_mvc.mvc.dto.UserResponse;
 import org.springframework.stereotype.Repository;
 
 import java.util.ArrayList;
@@ -47,12 +47,12 @@ public class UserRepository {
     public Optional<User> selectById(UUID id) {
         return users.stream().filter(user -> user.getId().equals(id)).findFirst();
     }
-    public User insert (UserRequest userRequest) {
+    public User insert (UserResponse userResponse) {
           User newUser = new User();
-          newUser.setId(userRequest.id());
-          newUser.setName(userRequest.name());
-          newUser.setPassword(userRequest.password());
-          newUser.setIsActive(userRequest.isActive());
+          newUser.setId(userResponse.id());
+          newUser.setName(userResponse.name());
+          newUser.setPassword(userResponse.password());
+          newUser.setIsActive(userResponse.isActive());
           users.add(newUser);
           return  newUser ;
     }
