@@ -2,6 +2,7 @@ package kh.edu.istad.api_mvc.mvc.web.controller;
 
 
 import kh.edu.istad.api_mvc.mvc.domain.User;
+import kh.edu.istad.api_mvc.mvc.dto.CreateUserRequest;
 import kh.edu.istad.api_mvc.mvc.dto.UserResponse;
 import kh.edu.istad.api_mvc.mvc.service.UserService;
 import lombok.RequiredArgsConstructor;
@@ -27,13 +28,13 @@ public class UserController {
         return userService.getById(id);
     }
     @DeleteMapping("{id}")
-    public User deleteById( @PathVariable  UUID id) {
-        return userService.deletedById(id);
+    public void deleteById( @PathVariable  UUID id) {
+        userService.deletedById(id);
     }
 
     @PostMapping
-    public User insert ( @RequestBody UserResponse userResponse) {
-        return userService.createdUser(userResponse) ;
+    public UserResponse createNew( @RequestBody CreateUserRequest createUserRequest) {
+        return userService.createdUser(createUserRequest) ;
     }
 
 }
