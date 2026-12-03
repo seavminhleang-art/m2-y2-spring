@@ -21,7 +21,7 @@ public class UserServiceImpl implements UserService {
     private final UserMapper userMapper;
     @Override
     public List<User> getAll() {
-        User user = (User) userRepositoryInf.findAll().stream().map(userMapper::fromUserToUserResponse).toList();
+        User user = (User) userRepositoryInf.findAll().stream().map(userMapper::fromUserResponseToUser).toList();
 
         return Collections.singletonList(userRepositoryInf.save(user));
     }
@@ -38,11 +38,11 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public User createdUser(CreateUserRequest createUserRequest) {
+    public UserResponse createdUser(CreateUserRequest createUserRequest) {
         User user = userMapper.mapUserRequestToUser(createUserRequest);
         user.setIsActive(Boolean.TRUE);
-          User SaveUser = userRepositoryInf.save(user);
-        return userMapper.mapUserRequestToUser(SaveUser);
+        User savedUser = userRepositoryInf.save(user);
+        return userMapper.fromUserResponseToUser(savedUser);
     }
 
 

@@ -11,7 +11,7 @@ public interface UserService {
     List<User> getAll () ;
     User getById(UUID id) ;
     User deletedById (UUID id) ;
-    User createdUser (CreateUserRequest createUserRequest) ;
+    UserResponse createdUser (CreateUserRequest createUserRequest) ;
 
 
 }
