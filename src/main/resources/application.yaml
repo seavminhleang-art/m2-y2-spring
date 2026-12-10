@@ -9,7 +9,7 @@ spring:
         format_sql: true
   datasource:
       driver-class-name: org.postgresql.Driver
-      url: jdbc:postgresql://localhost:5433/postgres
+      url: jdbc:postgresql://localhost:5433/db_m2
       username: myuser
       password: reset2025
   application:

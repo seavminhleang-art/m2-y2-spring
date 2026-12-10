@@ -9,7 +9,6 @@ import java.util.UUID;
 @Getter
 @Setter
 @NoArgsConstructor
-
 @Entity
 @Table(name="users")
 public class User {
