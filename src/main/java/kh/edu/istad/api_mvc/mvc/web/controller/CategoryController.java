@@ -1,13 +1,14 @@
 package kh.edu.istad.api_mvc.mvc.web.controller;
 
 import kh.edu.istad.api_mvc.mvc.dto.CategoryResponse;
+import kh.edu.istad.api_mvc.mvc.dto.UpdateCategoryRequest;
+import kh.edu.istad.api_mvc.mvc.repository.CategoryRepository;
 import kh.edu.istad.api_mvc.mvc.service.CategoryService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Sort;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 @RequiredArgsConstructor
@@ -15,6 +16,7 @@ import java.util.List;
 @RequestMapping("/api/vi/categories")
 public class CategoryController {
     private final CategoryService categoryService;
+    private final CategoryRepository categoryRepository;
     @GetMapping
     public List<CategoryResponse> getAllCategory(
             @RequestParam(defaultValue = "") String name,
@@ -22,5 +24,14 @@ public class CategoryController {
             @RequestParam(defaultValue = "ASC") Sort.Direction direction) {
 
         return categoryService.getAllCategory(name, sortBy, direction);
+    }
+    @PatchMapping("/{id}/icon")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void updateIcon(@PathVariable Integer id,
+                           @RequestBody UpdateCategoryRequest request) {
+        if (!categoryRepository.existsById(id)) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Category not found");
+        }
+        categoryRepository.updateCategoryIcon(id, request.icon());
     }
 }

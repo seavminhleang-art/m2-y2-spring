@@ -1,5 +1,6 @@
 package kh.edu.istad.api_mvc.mvc.service.impl;
 
+import io.swagger.v3.oas.annotations.servers.Server;
 import jakarta.transaction.Transactional;
 import kh.edu.istad.api_mvc.mvc.domain.Category;
 import kh.edu.istad.api_mvc.mvc.dto.CategoryResponse;
@@ -10,14 +11,15 @@ import kh.edu.istad.api_mvc.mvc.service.CategoryService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 @RequiredArgsConstructor
+@Service
 public class CategoryServiceImpl implements CategoryService {
  private final CategoryRepository categoryRepository;
  private final CategoryMapper mapper;
-
     @Override
     @Transactional
     public CategoryResponse updatedCategoryById(UpdateCategoryRequest request, Integer id) {

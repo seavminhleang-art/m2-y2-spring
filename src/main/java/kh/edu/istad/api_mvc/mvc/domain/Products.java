@@ -27,7 +27,7 @@ public class Products {
 
     private String description ;
     @Column(nullable = false)
-    private Boolean isActive ;
+    private Boolean isAvailable;
 
     @ManyToOne
     @JoinColumn(name = "categories_id")
