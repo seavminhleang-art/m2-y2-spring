@@ -10,10 +10,10 @@ public interface ProductsRepository extends JpaRepository<Products,Integer> {
 
 
     @Query("""
-       SELECT p  , p.isActive , p.qty
+       SELECT p  , p.isAvailable , p.qty
        from Products as p
-       where p.isActive =:isActive and p.qty > : qty
+       where p.isAvailable =:isAvailable and p.qty > : qty
        
 """)
-    List<Products> findProductsByIsActive(Boolean isActive, Integer qty);
+    List<Products> findProductsByIsActive(Boolean isAvailable, Integer qty);
 }
