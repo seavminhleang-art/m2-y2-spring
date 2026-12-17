@@ -13,6 +13,6 @@ spring:
       username: myuser
       password: reset2025
   application:
-     name: api_mvc
+     name: stock_ms
 server:
-    port: 12000
+    port: 12345
